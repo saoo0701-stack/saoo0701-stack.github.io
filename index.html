@@ -1,0 +1,898 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="니모의 기계공학 포트폴리오">
+<title>니모 | Engineering Portfolio</title>
+
+<style>
+/* 기본 색상 */
+:root {
+  --navy: #101f38;
+  --navy-light: #1d3557;
+  --black: #17191d;
+  --gray: #6b7280;
+  --light-gray: #e8ebf0;
+  --background: #ffffff;
+  --section-bg: #f6f7f9;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Pretendard", "Noto Sans KR",
+    "Malgun Gothic", sans-serif;
+  color: var(--black);
+  background: white;
+  line-height: 1.7;
+  word-break: keep-all;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: 88%;
+  max-width: 1080px;
+  margin: auto;
+}
+
+/* 상단 메뉴 */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255,255,255,.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #edf0f3;
+}
+
+.nav {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.nav-menu {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-menu a {
+  font-size: 13px;
+  font-weight: 600;
+  color: #555d69;
+}
+
+.nav-menu a:hover { color: var(--navy-light); }
+
+/* 메인 화면 */
+.hero {
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(circle at 80% 30%,
+    rgba(29,53,87,.09), transparent 35%),
+    linear-gradient(135deg,#fff,#f7f9fc);
+  border-bottom: 1px solid #edf0f3;
+}
+
+.hero-layout {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 30px;
+}
+
+.hero-content { padding: 85px 0; }
+
+.hero-label {
+  display: inline-block;
+  padding: 6px 14px;
+  border: 1px solid #dce2eb;
+  border-radius: 30px;
+  color: var(--navy-light);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(48px,8vw,78px);
+  font-weight: 850;
+  letter-spacing: -4px;
+  line-height: 1.15;
+  color: var(--navy);
+  margin-bottom: 24px;
+}
+
+.hero h1 span { color: #9ba8ba; }
+
+.hero-description {
+  font-size: clamp(17px,2.5vw,22px);
+  font-weight: 600;
+  color: #303c4e;
+  margin-bottom: 14px;
+}
+
+.hero-sub {
+  font-size: 14px;
+  color: var(--gray);
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 35px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 23px;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .25s;
+}
+
+.btn-primary {
+  background: var(--navy);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--navy-light);
+  transform: translateY(-3px);
+}
+
+.btn-outline {
+  border: 1px solid #cbd2dc;
+  color: var(--navy);
+  background: white;
+}
+
+.btn-outline:hover {
+  border-color: var(--navy);
+  transform: translateY(-3px);
+}
+
+/* 드론과 로봇 비주얼 */
+.hero-art {
+  position: relative;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.art-circle {
+  position: absolute;
+  width: 330px;
+  height: 330px;
+  border: 1px solid #dce3ec;
+  border-radius: 50%;
+}
+
+.art-circle::before,
+.art-circle::after {
+  content: "";
+  position: absolute;
+  border: 1px solid #e5eaf0;
+  border-radius: 50%;
+}
+
+.art-circle::before {
+  inset: 25px;
+}
+
+.art-circle::after {
+  inset: 55px;
+}
+
+.art-card {
+  position: absolute;
+  background: white;
+  border: 1px solid #e1e7ef;
+  border-radius: 12px;
+  box-shadow: 0 15px 40px rgba(16,31,56,.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.drone-card {
+  width: 240px;
+  height: 185px;
+  top: 5px;
+  right: 0;
+  z-index: 2;
+  transform: rotate(4deg);
+}
+
+.robot-card {
+  width: 215px;
+  height: 185px;
+  bottom: 0;
+  left: 0;
+  z-index: 3;
+  transform: rotate(-4deg);
+}
+
+.art-caption {
+  position: absolute;
+  bottom: 12px;
+  right: 15px;
+  color: #8491a4;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+/* 공통 섹션 */
+section { padding: 100px 0; }
+
+.section-heading { margin-bottom: 45px; }
+
+.section-label {
+  color: #8290a4;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.section-title {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  color: var(--navy);
+}
+
+.section-description {
+  color: var(--gray);
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+/* 경험 */
+.experience { background: var(--section-bg); }
+
+.experience-list {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+.experience-card {
+  background: white;
+  border: 1px solid #e9edf2;
+  padding: 30px 25px;
+  border-radius: 8px;
+  transition: .3s;
+}
+
+.experience-card:hover {
+  transform: translateY(-6px);
+  border-color: #b8c4d4;
+  box-shadow: 0 12px 30px rgba(16,31,56,.07);
+}
+
+.experience-number {
+  font-size: 12px;
+  font-weight: 800;
+  color: #9aa8ba;
+  margin-bottom: 22px;
+}
+
+.experience-card h3 {
+  font-size: 18px;
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+
+.experience-card p {
+  font-size: 13px;
+  color: var(--gray);
+  line-height: 1.8;
+}
+
+.experience-tag {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 5px 10px;
+  background: #f0f3f7;
+  color: var(--navy-light);
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* 프로젝트 */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 24px;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 300px;
+  border: 1px solid #e5e9ef;
+  border-radius: 9px;
+  overflow: hidden;
+  background: white;
+  transition: .3s;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(16,31,56,.09);
+}
+
+.project-visual {
+  height: 145px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--navy);
+  position: relative;
+  overflow: hidden;
+}
+
+.project-visual::before {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 50%;
+}
+
+.project-icon {
+  font-size: 42px;
+  color: white;
+  z-index: 1;
+}
+
+.project-content {
+  padding: 25px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-category {
+  font-size: 10px;
+  font-weight: 800;
+  color: #8a98ab;
+  letter-spacing: 1.5px;
+  margin-bottom: 9px;
+}
+
+.project-content h3 {
+  font-size: 21px;
+  color: var(--navy);
+  margin-bottom: 9px;
+}
+
+.project-content p {
+  font-size: 13px;
+  color: var(--gray);
+  margin-bottom: 22px;
+}
+
+.project-link {
+  margin-top: auto;
+  font-size: 13px;
+  font-weight: 750;
+  color: var(--navy-light);
+}
+
+/* 연락처 */
+.contact {
+  background: var(--navy);
+  color: white;
+  text-align: center;
+}
+
+.contact .section-label { color: #9eacc0; }
+.contact .section-title { color: white; }
+
+.contact-description {
+  font-size: 14px;
+  color: #bdc8d7;
+  margin-top: 14px;
+}
+
+.github-link {
+  display: inline-block;
+  margin-top: 32px;
+  padding: 13px 25px;
+  border: 1px solid rgba(255,255,255,.4);
+  border-radius: 5px;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .25s;
+}
+
+.github-link:hover {
+  background: white;
+  color: var(--navy);
+  transform: translateY(-3px);
+}
+
+/* 푸터 */
+footer {
+  padding: 24px 0;
+  background: #0b1729;
+  text-align: center;
+  color: #8795a8;
+  font-size: 11px;
+}
+
+/* 등장 애니메이션 */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .7s, transform .7s;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 모바일 반응형 */
+@media(max-width:768px) {
+  .container { width: 90%; }
+
+  .nav { height: 62px; }
+
+  .nav-menu { gap: 14px; }
+
+  .nav-menu a { font-size: 11px; }
+
+  .hero { min-height: auto; }
+
+  .hero-layout {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .hero-content { padding: 75px 0 20px; }
+
+  .hero h1 { letter-spacing: -2px; }
+
+  .hero-art {
+    min-height: 350px;
+    max-width: 400px;
+    width: 100%;
+    margin: 0 auto 40px;
+  }
+
+  .art-circle {
+    width: 280px;
+    height: 280px;
+  }
+
+  .drone-card {
+    width: 205px;
+    height: 155px;
+  }
+
+  .robot-card {
+    width: 180px;
+    height: 155px;
+  }
+
+  section { padding: 75px 0; }
+
+  .section-title { font-size: 27px; }
+
+  .experience-list { grid-template-columns: 1fr; }
+
+  .experience-card { padding: 25px; }
+
+  .experience-number { margin-bottom: 12px; }
+
+  .project-grid { grid-template-columns: 1fr; }
+}
+
+@media(max-width:380px) {
+  .nav-menu { gap: 9px; }
+  .nav-menu a { font-size: 10px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior: auto; }
+  .fade-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 상단 메뉴 -->
+<header>
+  <div class="container nav">
+    <a href="#home" class="logo">NEMO.</a>
+    <ul class="nav-menu">
+      <li><a href="#experience">경험</a></li>
+      <li><a href="#projects">프로젝트</a></li>
+      <li><a href="#contact">연락처</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+<!-- 메인 소개 -->
+<section class="hero" id="home">
+  <div class="container hero-layout">
+
+    <div class="hero-content fade-in">
+      <div class="hero-label">
+        MECHANICAL ENGINEERING PORTFOLIO
+      </div>
+
+      <h1>
+        Hello,<br>
+        I'm <span>Nemo.</span>
+      </h1>
+
+      <p class="hero-description">
+        획기적인 물성의 소재를 개발하고 싶은 사람
+      </p>
+
+      <p class="hero-sub">
+        국립창원대학교 기계공학과
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#projects" class="btn btn-primary">
+          프로젝트 보기 →
+        </a>
+        <a href="#contact" class="btn btn-outline">
+          연락하기
+        </a>
+      </div>
+    </div>
+
+    <!-- 드론과 로봇 일러스트 -->
+    <div class="hero-art fade-in">
+
+      <div class="art-circle"></div>
+
+      <!-- 드론 SVG 일러스트 -->
+      <div class="art-card drone-card">
+        <svg viewBox="0 0 260 180"
+          width="90%" height="90%"
+          xmlns="http://www.w3.org/2000/svg">
+
+          <g fill="none" stroke="#1d3557"
+            stroke-width="3" stroke-linecap="round"
+            stroke-linejoin="round">
+
+            <!-- 드론 프레임 -->
+            <path d="M130 83 L60 43 M130 83 L200 43
+                     M130 83 L60 123 M130 83 L200 123"/>
+
+            <!-- 프로펠러 암 -->
+            <path d="M60 43 L35 30 M200 43 L225 30
+                     M60 123 L35 136 M200 123 L225 136"/>
+
+            <!-- 프로펠러 -->
+            <ellipse cx="35" cy="30" rx="27" ry="7"
+              fill="#dce6f1"/>
+            <ellipse cx="225" cy="30" rx="27" ry="7"
+              fill="#dce6f1"/>
+            <ellipse cx="35" cy="136" rx="27" ry="7"
+              fill="#dce6f1"/>
+            <ellipse cx="225" cy="136" rx="27" ry="7"
+              fill="#dce6f1"/>
+
+            <!-- 모터 -->
+            <circle cx="60" cy="43" r="9" fill="#9aabc0"/>
+            <circle cx="200" cy="43" r="9" fill="#9aabc0"/>
+            <circle cx="60" cy="123" r="9" fill="#9aabc0"/>
+            <circle cx="200" cy="123" r="9" fill="#9aabc0"/>
+
+            <!-- 본체 -->
+            <path d="M105 65 L155 65 L168 83
+                     L155 101 L105 101 L92 83 Z"
+              fill="#e7edf4"/>
+
+            <!-- 중앙 카메라 -->
+            <circle cx="130" cy="83" r="13"
+              fill="#1d3557"/>
+            <circle cx="130" cy="83" r="6"
+              fill="#8fb5d7"/>
+
+            <!-- 카메라 하단 -->
+            <path d="M119 102 L141 102 L145 117
+                     L115 117 Z" fill="#9aabc0"/>
+
+            <!-- 센서 -->
+            <path d="M130 48 V62"/>
+            <circle cx="130" cy="43" r="5"
+              fill="#9aabc0"/>
+          </g>
+
+          <g fill="#1d3557" font-size="9"
+            font-weight="bold">
+            <text x="130" y="165" text-anchor="middle">
+              AERIAL MOBILITY
+            </text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- 산업용 로봇 SVG 일러스트 -->
+      <div class="art-card robot-card">
+        <svg viewBox="0 0 220 190"
+          width="90%" height="90%"
+          xmlns="http://www.w3.org/2000/svg">
+
+          <g stroke="#1d3557" stroke-width="5"
+            stroke-linecap="round" stroke-linejoin="round"
+            fill="none">
+
+            <!-- 로봇 바닥 -->
+            <path d="M60 165 H160 L170 175 H50 Z"
+              fill="#dce5ef"/>
+
+            <!-- 하단 회전축 -->
+            <rect x="86" y="140" width="48" height="24"
+              rx="5" fill="#8fa4bd"/>
+
+            <!-- 로봇 팔 하단 -->
+            <path d="M110 140 L85 100"
+              stroke-width="17"/>
+            <circle cx="85" cy="100" r="13"
+              fill="#dce5ef"/>
+
+            <!-- 로봇 팔 상단 -->
+            <path d="M85 100 L128 65"
+              stroke-width="17"/>
+            <circle cx="128" cy="65" r="13"
+              fill="#8fa4bd"/>
+
+            <!-- 그리퍼 -->
+            <path d="M128 65 L153 42"
+              stroke-width="12"/>
+            <path d="M153 42 L170 46 L179 33"
+              stroke-width="6"/>
+            <path d="M153 42 L164 59 L179 62"
+              stroke-width="6"/>
+
+            <!-- 회전 표시 -->
+            <path d="M73 125 Q55 105 65 85"
+              stroke="#9aabc0" stroke-width="2"
+              stroke-dasharray="4 5"/>
+          </g>
+
+          <!-- 관절 표시 -->
+          <g fill="#1d3557">
+            <circle cx="85" cy="100" r="5"/>
+            <circle cx="128" cy="65" r="5"/>
+            <circle cx="110" cy="140" r="5"/>
+          </g>
+
+          <text x="110" y="185"
+            fill="#1d3557"
+            font-size="9"
+            font-weight="bold"
+            text-anchor="middle">
+            INDUSTRIAL ROBOT
+          </text>
+        </svg>
+      </div>
+
+      <div class="art-caption">ENGINEERING · INNOVATION</div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 경험과 활동 -->
+<section class="experience" id="experience">
+  <div class="container">
+
+    <div class="section-heading fade-in">
+      <p class="section-label">EXPERIENCE</p>
+      <h2 class="section-title">경험과 활동</h2>
+      <p class="section-description">
+        다양한 경험을 통해 배우고 성장하는 과정입니다.
+      </p>
+    </div>
+
+    <div class="experience-list">
+
+      <div class="experience-card fade-in">
+        <div class="experience-number">01 / EXHIBITION</div>
+        <h3>킨텍스 항공 모빌리티 박람회</h3>
+        <p>
+          항공 모빌리티 산업의 최신 기술과
+          미래 이동 수단에 대한 전시를 관람하며
+          첨단 기술의 발전 방향을 탐색했습니다.
+        </p>
+        <span class="experience-tag">기술 트렌드 탐색</span>
+      </div>
+
+      <div class="experience-card fade-in">
+        <div class="experience-number">02 / CAREER</div>
+        <h3>STX엔진 취업박람회</h3>
+        <p>
+          엔진 및 기계 산업의 직무와 기업에 대해
+          알아보고 기계공학 전공의 진로 방향을
+          구체적으로 고민했습니다.
+        </p>
+        <span class="experience-tag">진로 탐색</span>
+      </div>
+
+      <div class="experience-card fade-in">
+        <div class="experience-number">03 / DEVELOPMENT</div>
+        <h3>바이브 코딩 프로그램</h3>
+        <p>
+          AI를 활용한 코딩과 웹 개발을 경험하며
+          아이디어를 실제 작동하는 프로그램으로
+          구현하는 방법을 익혔습니다.
+        </p>
+        <span class="experience-tag">AI & Coding</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 프로젝트 -->
+<section id="projects">
+  <div class="container">
+
+    <div class="section-heading fade-in">
+      <p class="section-label">MY PROJECTS</p>
+      <h2 class="section-title">프로젝트</h2>
+      <p class="section-description">
+        아이디어를 직접 구현한 프로젝트를 소개합니다.
+      </p>
+    </div>
+
+    <div class="project-grid">
+
+      <!-- 물성 계산기 -->
+      <a href="gptportfolio.htmi"
+        class="project-card fade-in">
+
+        <div class="project-visual">
+          <div class="project-icon">σ</div>
+        </div>
+
+        <div class="project-content">
+          <div class="project-category">
+            MATERIAL ENGINEERING
+          </div>
+          <h3>물성 계산기</h3>
+          <p>
+            재료의 응력과 변형률 관계를
+            S-S Curve로 시각화하고
+            주요 기계적 물성을 확인하는 도구입니다.
+          </p>
+          <div class="project-link">
+            프로젝트 확인하기 →
+          </div>
+        </div>
+      </a>
+
+      <!-- 팀플 공강 찾기 -->
+      <a href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="project-card fade-in">
+
+        <div class="project-visual">
+          <div class="project-icon">⌁</div>
+        </div>
+
+        <div class="project-content">
+          <div class="project-category">
+            WEB DEVELOPMENT
+          </div>
+          <h3>팀플 공강 찾기</h3>
+          <p>
+            팀원들의 시간표를 바탕으로
+            공통으로 비어 있는 시간을 찾아
+            팀 프로젝트 일정을 조율하기 위한 도구입니다.
+          </p>
+          <div class="project-link">
+            프로젝트 확인하기 →
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- 연락처 -->
+<section class="contact" id="contact">
+  <div class="container fade-in">
+
+    <p class="section-label">CONTACT</p>
+    <h2 class="section-title">Let's Connect.</h2>
+
+    <p class="contact-description">
+      새로운 기술과 아이디어를 함께 발전시켜 나가고 싶습니다.
+    </p>
+
+    <a href="https://github.com/saoo0701-stack"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="github-link">
+      GitHub 방문하기 ↗
+    </a>
+
+  </div>
+</section>
+
+</main>
+
+<!-- 푸터 -->
+<footer>
+  <div class="container">
+    © 2026 NEMO. Mechanical Engineering Portfolio.
+    <br>
+    Designed & Developed by Nemo.
+  </div>
+</footer>
+
+<script>
+/* 스크롤 시 요소가 자연스럽게 등장하도록 설정 */
+const fadeElements = document.querySelectorAll(".fade-in");
+
+const observer = new IntersectionObserver(
+  (entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.15 }
+);
+
+/* 모든 애니메이션 요소 관찰 시작 */
+fadeElements.forEach((element) => {
+  observer.observe(element);
+});
+</script>
+
+</body>
+</html>
