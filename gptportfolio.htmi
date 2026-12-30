@@ -1,0 +1,1201 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>물성 계산기 | S-S Curve</title>
+
+<style>
+/* ==================================
+   1. 기본 화면 디자인
+================================== */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px 15px;
+    font-family: "Malgun Gothic", Arial, sans-serif;
+    background: #f2f4f8;
+    color: #252b38;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.header {
+    margin-bottom: 25px;
+}
+
+.header h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.header p {
+    font-size: 14px;
+    color: #77808e;
+}
+
+/* ==================================
+   2. 재료 입력 영역
+================================== */
+.input-box {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+
+.input-box label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.input-row {
+    display: flex;
+    gap: 10px;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid #dce1ea;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #3868dc;
+}
+
+button {
+    padding: 12px 22px;
+    background: #3868dc;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #2852b7;
+}
+
+.example {
+    color: #89909c;
+    font-size: 12px;
+    margin-top: 12px;
+    line-height: 1.7;
+}
+
+#searchMessage {
+    color: #3868dc;
+}
+
+/* ==================================
+   3. 그래프 영역
+================================== */
+.graph-box {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+
+.section-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+.canvas-wrap {
+    width: 100%;
+    height: 440px;
+}
+
+canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 15px;
+    font-size: 12px;
+    color: #606775;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.legend-color {
+    width: 18px;
+    height: 3px;
+    display: inline-block;
+}
+
+/* ==================================
+   4. 주요 물성 카드
+================================== */
+.property-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.property-card {
+    background: white;
+    padding: 22px 10px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+
+.property-name {
+    font-size: 13px;
+    color: #7c8492;
+    margin-bottom: 12px;
+}
+
+.property-value {
+    font-size: 25px;
+    font-weight: bold;
+    color: #315fc9;
+}
+
+.property-unit {
+    font-size: 12px;
+    color: #888;
+    margin-top: 7px;
+}
+
+/* ==================================
+   5. 파단점 상세 정보
+================================== */
+.fracture-box {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+
+.fracture-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.fracture-item {
+    padding: 15px;
+    background: #f5f7fb;
+    border-radius: 8px;
+}
+
+.fracture-item span {
+    display: block;
+    font-size: 13px;
+    color: #777;
+    margin-bottom: 8px;
+}
+
+.fracture-item strong {
+    font-size: 20px;
+    color: #333;
+}
+
+/* ==================================
+   6. 물성 변화 경향 설명
+================================== */
+.description-box {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+
+.description-box h3 {
+    margin-top: 0;
+    font-size: 18px;
+}
+
+.description-box p {
+    font-size: 14px;
+    color: #606775;
+    line-height: 1.8;
+}
+
+.stage {
+    border-left: 3px solid #4776df;
+    padding: 5px 0 5px 13px;
+    margin: 18px 0;
+}
+
+.stage strong {
+    display: block;
+    color: #334f91;
+    margin-bottom: 6px;
+}
+
+/* ==================================
+   7. 주의사항
+================================== */
+.notice {
+    color: #858c98;
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+/* ==================================
+   8. 모바일 대응
+================================== */
+@media (max-width: 650px) {
+    body {
+        padding: 15px 8px;
+    }
+
+    .header h1 {
+        font-size: 23px;
+    }
+
+    .input-box,
+    .graph-box,
+    .description-box,
+    .fracture-box {
+        padding: 15px;
+    }
+
+    .input-row {
+        flex-direction: column;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    .canvas-wrap {
+        height: 340px;
+    }
+
+    .property-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .property-card {
+        padding: 17px 5px;
+    }
+
+    .property-value {
+        font-size: 21px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- 제목 -->
+    <div class="header">
+        <h1>🔬 물성 계산기</h1>
+        <p>Material Property Calculator | Stress-Strain Curve</p>
+    </div>
+
+    <!-- 재료 입력 -->
+    <div class="input-box">
+
+        <label for="materialInput">재료명 입력</label>
+
+        <div class="input-row">
+
+            <input
+                type="text"
+                id="materialInput"
+                list="materialList"
+                placeholder="재료명을 입력하세요."
+                value="Steel"
+                onkeydown="if(event.key === 'Enter') searchMaterial()"
+            >
+
+            <datalist id="materialList">
+                <option value="Steel">
+                <option value="Aluminum 6061-T6">
+                <option value="Copper">
+                <option value="Titanium Ti-6Al-4V">
+                <option value="ABS">
+            </datalist>
+
+            <button onclick="searchMaterial()">
+                물성 분석
+            </button>
+
+        </div>
+
+        <div class="example">
+            검색 가능 재료:
+            Steel / Aluminum 6061-T6 / Copper /
+            Titanium Ti-6Al-4V / ABS
+        </div>
+
+        <div id="searchMessage" class="example"></div>
+
+    </div>
+
+    <!-- S-S Curve 그래프 -->
+    <div class="graph-box">
+
+        <div class="section-title">
+            Stress-Strain Curve (S-S Curve)
+        </div>
+
+        <div class="canvas-wrap">
+            <canvas id="ssChart"></canvas>
+        </div>
+
+        <div class="legend">
+
+            <div class="legend-item">
+                <span class="legend-color" style="background:#3868dc"></span>
+                S-S Curve
+            </div>
+
+            <div class="legend-item">
+                <span class="legend-color" style="background:#e49b35"></span>
+                항복점
+            </div>
+
+            <div class="legend-item">
+                <span class="legend-color" style="background:#d94b4b"></span>
+                최대 인장강도
+            </div>
+
+            <div class="legend-item">
+                <span class="legend-color" style="background:#222"></span>
+                파단점
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- 주요 물성 출력 -->
+    <div class="property-grid">
+
+        <div class="property-card">
+            <div class="property-name">
+                탄성계수 (E)
+            </div>
+            <div class="property-value" id="elasticModulus">
+                200
+            </div>
+            <div class="property-unit">
+                GPa
+            </div>
+        </div>
+
+        <div class="property-card">
+            <div class="property-name">
+                항복강도 (YS)
+            </div>
+            <div class="property-value" id="yieldStrength">
+                250
+            </div>
+            <div class="property-unit">
+                MPa
+            </div>
+        </div>
+
+        <div class="property-card">
+            <div class="property-name">
+                최대 인장강도 (UTS)
+            </div>
+            <div class="property-value" id="tensileStrength">
+                450
+            </div>
+            <div class="property-unit">
+                MPa
+            </div>
+        </div>
+
+        <div class="property-card">
+            <div class="property-name">
+                파단 변형률
+            </div>
+            <div class="property-value" id="fractureStrain">
+                25
+            </div>
+            <div class="property-unit">
+                %
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 파단점 상세 정보 -->
+    <div class="fracture-box">
+
+        <div class="section-title">
+            파단점 상세 정보 (Fracture Point)
+        </div>
+
+        <div class="fracture-grid">
+
+            <div class="fracture-item">
+                <span>파단 변형률 (Fracture Strain)</span>
+                <strong id="fractureStrainDetail">25 %</strong>
+            </div>
+
+            <div class="fracture-item">
+                <span>파단 공학적 응력 (Fracture Stress)</span>
+                <strong id="fractureStress">292.5 MPa</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- 변화 경향 설명 -->
+    <div class="description-box">
+
+        <h3>📊 S-S Curve 변화 경향 분석</h3>
+
+        <div id="materialDescription"></div>
+
+    </div>
+
+    <!-- 주의사항 -->
+    <div class="notice">
+        ※ 본 프로그램은 대표 물성값을 이용한 개략적인 공학적 응력-변형률 곡선을 생성합니다.
+        <br>
+        ※ 실제 물성은 합금 조성, 열처리, 가공 이력, 온도 및 시험 속도에 따라 달라집니다.
+        <br>
+        ※ 본 프로그램의 데이터는 실제 인장시험 결과나 재료 규격의 보증값이 아닙니다.
+        <br>
+        ※ 항복강도는 입력된 대표값이며, 실제 시험에서는 0.2% 오프셋 항복강도 등을 사용합니다.
+    </div>
+
+</div>
+
+<script>
+
+/* =========================================
+   1. 재료별 대표 물성 데이터
+
+   E   : 탄성계수 (GPa)
+   YS  : 항복강도 (MPa)
+   UTS : 최대 인장강도 (MPa)
+   FS  : 파단 변형률 (%)
+   US  : 최대 인장강도 도달 변형률 (%)
+
+   주의: 예시용 대표값이며 실제 시험값이 아님.
+========================================= */
+
+const materials = {
+
+    steel: {
+        name: "일반 구조용 탄소강 (Steel)",
+        E: 200,
+        YS: 250,
+        UTS: 450,
+        FS: 25,
+        US: 15,
+        type: "ductile"
+    },
+
+    aluminum: {
+        name: "알루미늄 합금 (6061-T6)",
+        E: 69,
+        YS: 276,
+        UTS: 310,
+        FS: 12,
+        US: 8,
+        type: "ductile"
+    },
+
+    copper: {
+        name: "구리 (Copper)",
+        E: 110,
+        YS: 70,
+        UTS: 220,
+        FS: 40,
+        US: 25,
+        type: "ductile"
+    },
+
+    titanium: {
+        name: "티타늄 합금 (Ti-6Al-4V)",
+        E: 114,
+        YS: 880,
+        UTS: 950,
+        FS: 14,
+        US: 8,
+        type: "ductile"
+    },
+
+    abs: {
+        name: "ABS 수지 (ABS)",
+        E: 2.3,
+        YS: 40,
+        UTS: 45,
+        FS: 25,
+        US: 8,
+        type: "polymer"
+    }
+
+};
+
+
+/* =========================================
+   2. 현재 선택된 재료
+========================================= */
+
+let currentMaterial = materials.steel;
+
+
+/* =========================================
+   3. 재료 검색
+========================================= */
+
+function searchMaterial() {
+
+    const input = document
+        .getElementById("materialInput")
+        .value.trim().toLowerCase();
+
+    let selected = null;
+
+    // 재료명에 따른 데이터 선택
+    if (
+        input.includes("steel") ||
+        input.includes("철") ||
+        input.includes("강")
+    ) {
+        selected = materials.steel;
+    }
+
+    else if (
+        input.includes("aluminum") ||
+        input.includes("aluminium") ||
+        input.includes("알루미늄")
+    ) {
+        selected = materials.aluminum;
+    }
+
+    else if (
+        input.includes("copper") ||
+        input.includes("구리")
+    ) {
+        selected = materials.copper;
+    }
+
+    else if (
+        input.includes("titanium") ||
+        input.includes("ti-6al") ||
+        input.includes("티타늄")
+    ) {
+        selected = materials.titanium;
+    }
+
+    else if (
+        input.includes("abs") ||
+        input.includes("아크릴로니트릴")
+    ) {
+        selected = materials.abs;
+    }
+
+    const message =
+        document.getElementById("searchMessage");
+
+    // 등록되지 않은 재료는 임의로 계산하지 않음
+    if (!selected) {
+
+        message.style.color = "#d94b4b";
+
+        message.textContent =
+            "등록되지 않은 재료입니다. 지원 재료명을 확인해 주세요.";
+
+        return;
+    }
+
+    currentMaterial = selected;
+
+    message.style.color = "#3868dc";
+
+    message.textContent =
+        "선택된 재료: " + selected.name;
+
+    updateProperties();
+
+    drawGraph();
+
+    updateDescription();
+
+}
+
+
+/* =========================================
+   4. 주요 물성 출력
+========================================= */
+
+function updateProperties() {
+
+    const m = currentMaterial;
+
+    // 탄성계수
+    document.getElementById("elasticModulus")
+        .textContent = m.E;
+
+    // 항복강도
+    document.getElementById("yieldStrength")
+        .textContent = m.YS;
+
+    // 최대 인장강도
+    document.getElementById("tensileStrength")
+        .textContent = m.UTS;
+
+    // 파단 변형률
+    document.getElementById("fractureStrain")
+        .textContent = m.FS;
+
+    // 파단점의 응력 계산
+    const fractureStress = m.UTS * 0.65;
+
+    document.getElementById("fractureStrainDetail")
+        .textContent = m.FS + " %";
+
+    document.getElementById("fractureStress")
+        .textContent = fractureStress.toFixed(1) + " MPa";
+
+}
+
+
+/* =========================================
+   5. S-S Curve 데이터 생성
+
+   X축: 변형률 (%)
+   Y축: 공학적 응력 (MPa)
+
+   구간:
+   1. 탄성변형
+   2. 소성변형 및 가공경화
+   3. 최대 인장강도
+   4. 네킹 및 파단
+
+   개략적인 모델이므로 실제 시험곡선과 다를 수 있음.
+========================================= */
+
+function generateCurve(m) {
+
+    const points = [];
+
+    // GPa를 MPa로 변환
+    const E = m.E * 1000;
+
+    // 항복 변형률 계산
+    const yieldStrain = (m.YS / E) * 100;
+
+    // 1단계: 탄성구간
+    for (let i = 0; i <= 30; i++) {
+
+        const strain =
+            yieldStrain * i / 30;
+
+        const stress =
+            E * strain / 100;
+
+        points.push({
+            x: strain,
+            y: stress
+        });
+
+    }
+
+    // 2단계: 항복 이후 가공경화
+    for (let i = 1; i <= 60; i++) {
+
+        const t = i / 60;
+
+        const strain =
+            yieldStrain +
+            (m.US - yieldStrain) * t;
+
+        const stress =
+            m.YS +
+            (m.UTS - m.YS) *
+            (1 - Math.pow(1 - t, 1.8));
+
+        points.push({
+            x: strain,
+            y: stress
+        });
+
+    }
+
+    // 3단계: UTS 이후 네킹 및 파단
+    for (let i = 1; i <= 30; i++) {
+
+        const t = i / 30;
+
+        const strain =
+            m.US +
+            (m.FS - m.US) * t;
+
+        const fractureStress =
+            m.UTS * 0.65;
+
+        const stress =
+            m.UTS -
+            (m.UTS - fractureStress) *
+            Math.pow(t, 0.8);
+
+        points.push({
+            x: strain,
+            y: stress
+        });
+
+    }
+
+    return {
+        points: points,
+        yieldStrain: yieldStrain
+    };
+
+}
+
+
+/* =========================================
+   6. S-S Curve 그래프 그리기
+========================================= */
+
+function drawGraph() {
+
+    const canvas =
+        document.getElementById("ssChart");
+
+    const ctx = canvas.getContext("2d");
+
+    const rect = canvas.getBoundingClientRect();
+
+    // 고해상도 화면 대응
+    const ratio =
+        window.devicePixelRatio || 1;
+
+    canvas.width = rect.width * ratio;
+    canvas.height = rect.height * ratio;
+
+    ctx.setTransform(
+        ratio, 0, 0, ratio, 0, 0
+    );
+
+    const W = rect.width;
+    const H = rect.height;
+
+    // 그래프 여백
+    const left = 65;
+    const right = 25;
+    const top = 30;
+    const bottom = 55;
+
+    const graphW = W - left - right;
+    const graphH = H - top - bottom;
+
+    const m = currentMaterial;
+
+    const data = generateCurve(m);
+
+    // 그래프 최대 범위
+    const maxX = Math.max(
+        10,
+        Math.ceil(m.FS / 5) * 5
+    );
+
+    const maxY = Math.ceil(
+        m.UTS * 1.25 / 50
+    ) * 50;
+
+    // 실제 좌표를 캔버스 좌표로 변환
+    function px(x) {
+        return left + (x / maxX) * graphW;
+    }
+
+    function py(y) {
+        return H - bottom - (y / maxY) * graphH;
+    }
+
+    ctx.clearRect(0, 0, W, H);
+
+    /* 배경 */
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 0, W, H);
+
+    /* 격자 */
+    ctx.strokeStyle = "#e8ecf2";
+    ctx.lineWidth = 1;
+
+    ctx.font = "11px Arial";
+    ctx.fillStyle = "#707987";
+
+    // Y축 눈금
+    ctx.textAlign = "right";
+
+    for (let i = 0; i <= 5; i++) {
+
+        const value = maxY * i / 5;
+        const y = py(value);
+
+        ctx.beginPath();
+        ctx.moveTo(left, y);
+        ctx.lineTo(W - right, y);
+        ctx.stroke();
+
+        ctx.fillText(
+            Math.round(value),
+            left - 10,
+            y + 4
+        );
+
+    }
+
+    // X축 눈금
+    ctx.textAlign = "center";
+
+    for (let i = 0; i <= 5; i++) {
+
+        const value = maxX * i / 5;
+        const x = px(value);
+
+        ctx.beginPath();
+        ctx.moveTo(x, top);
+        ctx.lineTo(x, H - bottom);
+        ctx.stroke();
+
+        ctx.fillText(
+            value.toFixed(1),
+            x,
+            H - bottom + 20
+        );
+
+    }
+
+    /* 축 */
+    ctx.strokeStyle = "#333";
+    ctx.lineWidth = 1.5;
+
+    ctx.beginPath();
+
+    ctx.moveTo(left, top);
+    ctx.lineTo(left, H - bottom);
+    ctx.lineTo(W - right, H - bottom);
+
+    ctx.stroke();
+
+    /* 축 이름 */
+    ctx.fillStyle = "#333";
+    ctx.font = "bold 12px Arial";
+    ctx.textAlign = "center";
+
+    ctx.fillText(
+        "Strain (%)",
+        left + graphW / 2,
+        H - 10
+    );
+
+    ctx.save();
+
+    ctx.translate(15, top + graphH / 2);
+    ctx.rotate(-Math.PI / 2);
+
+    ctx.fillText(
+        "Stress (MPa)",
+        0,
+        0
+    );
+
+    ctx.restore();
+
+    /* S-S Curve */
+    ctx.beginPath();
+
+    ctx.moveTo(
+        px(data.points[0].x),
+        py(data.points[0].y)
+    );
+
+    data.points.forEach(point => {
+
+        ctx.lineTo(
+            px(point.x),
+            py(point.y)
+        );
+
+    });
+
+    ctx.strokeStyle = "#3868dc";
+    ctx.lineWidth = 3;
+    ctx.lineJoin = "round";
+
+    ctx.stroke();
+
+    /* 항복점 */
+    const yieldX = data.yieldStrain;
+    const yieldY = m.YS;
+
+    drawPoint(
+        ctx,
+        px(yieldX),
+        py(yieldY),
+        "#e49b35"
+    );
+
+    /* 최대 인장강도 */
+    drawPoint(
+        ctx,
+        px(m.US),
+        py(m.UTS),
+        "#d94b4b"
+    );
+
+    /* 파단점 */
+    const fractureStress = m.UTS * 0.65;
+
+    drawPoint(
+        ctx,
+        px(m.FS),
+        py(fractureStress),
+        "#222"
+    );
+
+    /* 지점별 이름 표시 */
+    ctx.font = "bold 11px Arial";
+    ctx.textAlign = "left";
+
+    ctx.fillStyle = "#c78324";
+
+    ctx.fillText(
+        "YS",
+        px(yieldX) + 7,
+        py(yieldY) - 10
+    );
+
+    ctx.fillStyle = "#d94b4b";
+
+    ctx.fillText(
+        "UTS",
+        px(m.US) + 7,
+        py(m.UTS) - 10
+    );
+
+    ctx.fillStyle = "#222";
+
+    ctx.textAlign = "right";
+
+    ctx.fillText(
+        "Fracture",
+        px(m.FS) - 7,
+        py(fractureStress) - 10
+    );
+
+}
+
+
+/* =========================================
+   7. 그래프 지점 표시
+========================================= */
+
+function drawPoint(ctx, x, y, color) {
+
+    ctx.beginPath();
+
+    ctx.arc(
+        x,
+        y,
+        5,
+        0,
+        Math.PI * 2
+    );
+
+    ctx.fillStyle = color;
+    ctx.fill();
+
+    ctx.strokeStyle = "#fff";
+    ctx.lineWidth = 2;
+
+    ctx.stroke();
+
+}
+
+
+/* =========================================
+   8. 재료별 변화 경향 설명
+========================================= */
+
+function updateDescription() {
+
+    const m = currentMaterial;
+
+    let description = "";
+
+    // 기본 재료 정보
+    description += `
+        <p>
+        <strong>분석 재료:</strong> ${m.name}
+        <br>
+        탄성계수(E): ${m.E} GPa
+        <br>
+        항복강도(YS): ${m.YS} MPa
+        <br>
+        최대 인장강도(UTS): ${m.UTS} MPa
+        <br>
+        파단 변형률: ${m.FS} %
+        </p>
+    `;
+
+    // 탄성구간
+    description += `
+        <div class="stage">
+            <strong>① 탄성구간 (Elastic Region)</strong>
+            <p>
+            초기 응력과 변형률이 비례하여 증가하는 구간입니다.
+            이 구간에서 하중을 제거하면 재료는 원래 형상으로 돌아옵니다.
+            탄성계수 E는 재료의 탄성 강성을 나타냅니다.
+            </p>
+        </div>
+    `;
+
+    // 항복점
+    description += `
+        <div class="stage">
+            <strong>② 항복점 (Yield Point)</strong>
+            <p>
+            응력이 약 ${m.YS} MPa에 도달하면
+            영구적인 소성변형이 시작됩니다.
+            항복강도가 높을수록 일반적으로 소성변형이 시작되기 위해
+            더 큰 응력이 필요합니다.
+            </p>
+        </div>
+    `;
+
+    // 가공경화
+    description += `
+        <div class="stage">
+            <strong>③ 가공경화 (Strain Hardening)</strong>
+            <p>
+            소성변형이 진행되면서 재료 내부의 전위 밀도와
+            전위 간 상호작용 등이 증가하여 변형 저항이 커집니다.
+            이에 따라 응력이 계속 증가합니다.
+            </p>
+        </div>
+    `;
+
+    // 최대 인장강도
+    description += `
+        <div class="stage">
+            <strong>④ 최대 인장강도 (Ultimate Tensile Strength)</strong>
+            <p>
+            응력이 최대 약 ${m.UTS} MPa에 도달하는 지점입니다.
+            공학적 응력 기준으로 최대 인장강도를 나타냅니다.
+            일반적인 연성재료에서는 이 이후 네킹이 발생합니다.
+            </p>
+        </div>
+    `;
+
+    // 네킹 및 파단
+    description += `
+        <div class="stage">
+            <strong>⑤ 네킹 및 파단 (Necking & Fracture)</strong>
+            <p>
+            시편의 특정 부위에서 단면 감소가 집중되는 네킹이 발생합니다.
+            공학적 응력은 감소할 수 있으며 최종적으로 재료가 파단됩니다.
+            파단 변형률은 약 ${m.FS}%입니다.
+            </p>
+        </div>
+    `;
+
+    // 재료별 특성
+    if (m.type === "ductile") {
+
+        description += `
+            <div class="stage">
+                <strong>재료 특성: 연성재료 (Ductile Material)</strong>
+                <p>
+                항복 이후에도 소성변형이 지속될 수 있으며,
+                가공경화와 네킹을 거쳐 파단되는 거동을 나타냅니다.
+                실제 연성 및 파단 거동은 재료의 제조 조건에 따라 달라집니다.
+                </p>
+            </div>
+        `;
+
+    } else {
+
+        description += `
+            <div class="stage">
+                <strong>재료 특성: 고분자 재료 (Polymer)</strong>
+                <p>
+                고분자 재료는 온도와 변형률 속도에 민감하며,
+                분자 사슬의 움직임과 재배열에 의해
+                응력-변형률 거동이 달라질 수 있습니다.
+                </p>
+            </div>
+        `;
+
+    }
+
+    document.getElementById(
+        "materialDescription"
+    ).innerHTML = description;
+
+}
+
+
+/* =========================================
+   9. 화면 크기 변경 대응
+========================================= */
+
+window.addEventListener("resize", function() {
+    drawGraph();
+});
+
+
+/* =========================================
+   10. 프로그램 최초 실행
+========================================= */
+
+updateProperties();
+
+drawGraph();
+
+updateDescription();
+
+document.getElementById(
+    "searchMessage"
+).textContent =
+    "선택된 재료: " + currentMaterial.name;
+
+</script>
+
+</body>
+</html>
