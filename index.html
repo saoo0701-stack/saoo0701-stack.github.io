@@ -8,7 +8,6 @@
 <title>니모 | Engineering Portfolio</title>
 
 <style>
-/* 기본 색상 */
 :root {
   --navy: #101f38;
   --navy-light: #1d3557;
@@ -28,8 +27,7 @@
 html { scroll-behavior: smooth; }
 
 body {
-  font-family: "Pretendard", "Noto Sans KR",
-    "Malgun Gothic", sans-serif;
+  font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
   color: var(--black);
   background: white;
   line-height: 1.7;
@@ -90,8 +88,7 @@ header {
   display: flex;
   align-items: center;
   background:
-    radial-gradient(circle at 80% 30%,
-    rgba(29,53,87,.09), transparent 35%),
+    radial-gradient(circle at 80% 30%, rgba(29,53,87,.09), transparent 35%),
     linear-gradient(135deg,#fff,#f7f9fc);
   border-bottom: 1px solid #edf0f3;
 }
@@ -202,13 +199,8 @@ header {
   border-radius: 50%;
 }
 
-.art-circle::before {
-  inset: 25px;
-}
-
-.art-circle::after {
-  inset: 55px;
-}
+.art-circle::before { inset: 25px; }
+.art-circle::after { inset: 55px; }
 
 .art-card {
   position: absolute;
@@ -468,13 +460,9 @@ footer {
 /* 모바일 반응형 */
 @media(max-width:768px) {
   .container { width: 90%; }
-
   .nav { height: 62px; }
-
   .nav-menu { gap: 14px; }
-
   .nav-menu a { font-size: 11px; }
-
   .hero { min-height: auto; }
 
   .hero-layout {
@@ -483,7 +471,6 @@ footer {
   }
 
   .hero-content { padding: 75px 0 20px; }
-
   .hero h1 { letter-spacing: -2px; }
 
   .hero-art {
@@ -509,15 +496,10 @@ footer {
   }
 
   section { padding: 75px 0; }
-
   .section-title { font-size: 27px; }
-
   .experience-list { grid-template-columns: 1fr; }
-
   .experience-card { padding: 25px; }
-
   .experience-number { margin-bottom: 12px; }
-
   .project-grid { grid-template-columns: 1fr; }
 }
 
@@ -587,136 +569,69 @@ footer {
 
     <!-- 드론과 로봇 일러스트 -->
     <div class="hero-art fade-in">
-
       <div class="art-circle"></div>
 
       <!-- 드론 SVG 일러스트 -->
       <div class="art-card drone-card">
-        <svg viewBox="0 0 260 180"
-          width="90%" height="90%"
+        <svg viewBox="0 0 260 180" width="90%" height="90%"
           xmlns="http://www.w3.org/2000/svg">
-
-          <g fill="none" stroke="#1d3557"
-            stroke-width="3" stroke-linecap="round"
-            stroke-linejoin="round">
-
-            <!-- 드론 프레임 -->
-            <path d="M130 83 L60 43 M130 83 L200 43
-                     M130 83 L60 123 M130 83 L200 123"/>
-
-            <!-- 프로펠러 암 -->
-            <path d="M60 43 L35 30 M200 43 L225 30
-                     M60 123 L35 136 M200 123 L225 136"/>
-
-            <!-- 프로펠러 -->
-            <ellipse cx="35" cy="30" rx="27" ry="7"
-              fill="#dce6f1"/>
-            <ellipse cx="225" cy="30" rx="27" ry="7"
-              fill="#dce6f1"/>
-            <ellipse cx="35" cy="136" rx="27" ry="7"
-              fill="#dce6f1"/>
-            <ellipse cx="225" cy="136" rx="27" ry="7"
-              fill="#dce6f1"/>
-
-            <!-- 모터 -->
+          <g fill="none" stroke="#1d3557" stroke-width="3"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M130 83 L60 43 M130 83 L200 43 M130 83 L60 123 M130 83 L200 123"/>
+            <path d="M60 43 L35 30 M200 43 L225 30 M60 123 L35 136 M200 123 L225 136"/>
+            <ellipse cx="35" cy="30" rx="27" ry="7" fill="#dce6f1"/>
+            <ellipse cx="225" cy="30" rx="27" ry="7" fill="#dce6f1"/>
+            <ellipse cx="35" cy="136" rx="27" ry="7" fill="#dce6f1"/>
+            <ellipse cx="225" cy="136" rx="27" ry="7" fill="#dce6f1"/>
             <circle cx="60" cy="43" r="9" fill="#9aabc0"/>
             <circle cx="200" cy="43" r="9" fill="#9aabc0"/>
             <circle cx="60" cy="123" r="9" fill="#9aabc0"/>
             <circle cx="200" cy="123" r="9" fill="#9aabc0"/>
-
-            <!-- 본체 -->
-            <path d="M105 65 L155 65 L168 83
-                     L155 101 L105 101 L92 83 Z"
-              fill="#e7edf4"/>
-
-            <!-- 중앙 카메라 -->
-            <circle cx="130" cy="83" r="13"
-              fill="#1d3557"/>
-            <circle cx="130" cy="83" r="6"
-              fill="#8fb5d7"/>
-
-            <!-- 카메라 하단 -->
-            <path d="M119 102 L141 102 L145 117
-                     L115 117 Z" fill="#9aabc0"/>
-
-            <!-- 센서 -->
+            <path d="M105 65 L155 65 L168 83 L155 101 L105 101 L92 83 Z" fill="#e7edf4"/>
+            <circle cx="130" cy="83" r="13" fill="#1d3557"/>
+            <circle cx="130" cy="83" r="6" fill="#8fb5d7"/>
+            <path d="M119 102 L141 102 L145 117 L115 117 Z" fill="#9aabc0"/>
             <path d="M130 48 V62"/>
-            <circle cx="130" cy="43" r="5"
-              fill="#9aabc0"/>
+            <circle cx="130" cy="43" r="5" fill="#9aabc0"/>
           </g>
-
-          <g fill="#1d3557" font-size="9"
-            font-weight="bold">
-            <text x="130" y="165" text-anchor="middle">
-              AERIAL MOBILITY
-            </text>
-          </g>
+          <text x="130" y="165" text-anchor="middle"
+            fill="#1d3557" font-size="9" font-weight="bold">
+            AERIAL MOBILITY
+          </text>
         </svg>
       </div>
 
       <!-- 산업용 로봇 SVG 일러스트 -->
       <div class="art-card robot-card">
-        <svg viewBox="0 0 220 190"
-          width="90%" height="90%"
+        <svg viewBox="0 0 220 190" width="90%" height="90%"
           xmlns="http://www.w3.org/2000/svg">
-
           <g stroke="#1d3557" stroke-width="5"
-            stroke-linecap="round" stroke-linejoin="round"
-            fill="none">
-
-            <!-- 로봇 바닥 -->
-            <path d="M60 165 H160 L170 175 H50 Z"
-              fill="#dce5ef"/>
-
-            <!-- 하단 회전축 -->
-            <rect x="86" y="140" width="48" height="24"
-              rx="5" fill="#8fa4bd"/>
-
-            <!-- 로봇 팔 하단 -->
-            <path d="M110 140 L85 100"
-              stroke-width="17"/>
-            <circle cx="85" cy="100" r="13"
-              fill="#dce5ef"/>
-
-            <!-- 로봇 팔 상단 -->
-            <path d="M85 100 L128 65"
-              stroke-width="17"/>
-            <circle cx="128" cy="65" r="13"
-              fill="#8fa4bd"/>
-
-            <!-- 그리퍼 -->
-            <path d="M128 65 L153 42"
-              stroke-width="12"/>
-            <path d="M153 42 L170 46 L179 33"
-              stroke-width="6"/>
-            <path d="M153 42 L164 59 L179 62"
-              stroke-width="6"/>
-
-            <!-- 회전 표시 -->
-            <path d="M73 125 Q55 105 65 85"
-              stroke="#9aabc0" stroke-width="2"
-              stroke-dasharray="4 5"/>
+            stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <path d="M60 165 H160 L170 175 H50 Z" fill="#dce5ef"/>
+            <rect x="86" y="140" width="48" height="24" rx="5" fill="#8fa4bd"/>
+            <path d="M110 140 L85 100" stroke-width="17"/>
+            <circle cx="85" cy="100" r="13" fill="#dce5ef"/>
+            <path d="M85 100 L128 65" stroke-width="17"/>
+            <circle cx="128" cy="65" r="13" fill="#8fa4bd"/>
+            <path d="M128 65 L153 42" stroke-width="12"/>
+            <path d="M153 42 L170 46 L179 33" stroke-width="6"/>
+            <path d="M153 42 L164 59 L179 62" stroke-width="6"/>
+            <path d="M73 125 Q55 105 65 85" stroke="#9aabc0"
+              stroke-width="2" stroke-dasharray="4 5"/>
           </g>
-
-          <!-- 관절 표시 -->
           <g fill="#1d3557">
             <circle cx="85" cy="100" r="5"/>
             <circle cx="128" cy="65" r="5"/>
             <circle cx="110" cy="140" r="5"/>
           </g>
-
-          <text x="110" y="185"
-            fill="#1d3557"
-            font-size="9"
-            font-weight="bold"
-            text-anchor="middle">
+          <text x="110" y="185" fill="#1d3557"
+            font-size="9" font-weight="bold" text-anchor="middle">
             INDUSTRIAL ROBOT
           </text>
         </svg>
       </div>
 
       <div class="art-caption">ENGINEERING · INNOVATION</div>
-
     </div>
   </div>
 </section>
@@ -724,7 +639,6 @@ footer {
 <!-- 경험과 활동 -->
 <section class="experience" id="experience">
   <div class="container">
-
     <div class="section-heading fade-in">
       <p class="section-label">EXPERIENCE</p>
       <h2 class="section-title">경험과 활동</h2>
@@ -734,7 +648,6 @@ footer {
     </div>
 
     <div class="experience-list">
-
       <div class="experience-card fade-in">
         <div class="experience-number">01 / EXHIBITION</div>
         <h3>킨텍스 항공 모빌리티 박람회</h3>
@@ -767,7 +680,6 @@ footer {
         </p>
         <span class="experience-tag">AI & Coding</span>
       </div>
-
     </div>
   </div>
 </section>
@@ -775,7 +687,6 @@ footer {
 <!-- 프로젝트 -->
 <section id="projects">
   <div class="container">
-
     <div class="section-heading fade-in">
       <p class="section-label">MY PROJECTS</p>
       <h2 class="section-title">프로젝트</h2>
@@ -787,31 +698,25 @@ footer {
     <div class="project-grid">
 
       <!-- 물성 계산기 -->
-      <a href="gptportfolio.htmi"
-        class="project-card fade-in">
-
+      <a href="gptportfolio.htmi" class="project-card fade-in">
         <div class="project-visual">
           <div class="project-icon">σ</div>
         </div>
-
         <div class="project-content">
-          <div class="project-category">
-            MATERIAL ENGINEERING
-          </div>
+          <div class="project-category">MATERIAL ENGINEERING</div>
           <h3>물성 계산기</h3>
           <p>
             재료의 응력과 변형률 관계를
             S-S Curve로 시각화하고
             주요 기계적 물성을 확인하는 도구입니다.
           </p>
-          <div class="project-link">
-            프로젝트 확인하기 →
-          </div>
+          <div class="project-link">프로젝트 확인하기 →</div>
         </div>
       </a>
 
       <!-- 팀플 공강 찾기 -->
-      <a href="#"
+      <a
+        href="https://script.google.com/macros/s/AKfycbzhQjguzllotxpdidGhGFBdgq8uTG_30PuEilCZUo69o34Pm8HuOXZ0kUvOnrxf6GBpvg/exec"
         target="_blank"
         rel="noopener noreferrer"
         class="project-card fade-in">
@@ -821,18 +726,14 @@ footer {
         </div>
 
         <div class="project-content">
-          <div class="project-category">
-            WEB DEVELOPMENT
-          </div>
+          <div class="project-category">WEB DEVELOPMENT</div>
           <h3>팀플 공강 찾기</h3>
           <p>
             팀원들의 시간표를 바탕으로
             공통으로 비어 있는 시간을 찾아
             팀 프로젝트 일정을 조율하기 위한 도구입니다.
           </p>
-          <div class="project-link">
-            프로젝트 확인하기 →
-          </div>
+          <div class="project-link">프로젝트 확인하기 →</div>
         </div>
       </a>
 
@@ -843,21 +744,17 @@ footer {
 <!-- 연락처 -->
 <section class="contact" id="contact">
   <div class="container fade-in">
-
     <p class="section-label">CONTACT</p>
     <h2 class="section-title">Let's Connect.</h2>
-
     <p class="contact-description">
       새로운 기술과 아이디어를 함께 발전시켜 나가고 싶습니다.
     </p>
-
     <a href="https://github.com/saoo0701-stack"
       target="_blank"
       rel="noopener noreferrer"
       class="github-link">
       GitHub 방문하기 ↗
     </a>
-
   </div>
 </section>
 
